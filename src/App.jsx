@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 
 // IMPORTANT: Added .jsx extensions to fix Vite's strict module resolution
 import Layout from './components/Layout.jsx';
@@ -20,24 +20,17 @@ const NotFound = () => (
 
 function App() {
   return (
-    <BrowserRouter>
+    // 2. Wrap your Routes in HashRouter instead
+    <HashRouter>
       <Routes>
-        {/* The Layout component wraps everything to keep the Navbar persistent */}
         <Route path="/" element={<Layout />}>
-          
-          {/* Default Route (loads the Dashboard) */}
           <Route index element={<Dashboard />} />
-          
-          {/* Sub-pages */}
           <Route path="archive" element={<Archive />} />
           <Route path="settings" element={<Settings />} />
-          
-          {/* Catch-all route for 404 errors */}
           <Route path="*" element={<NotFound />} />
-          
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
